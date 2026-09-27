@@ -1,39 +1,30 @@
 # PROJECT STATUS
 
-Current Step: Lightweight V1 tool surface complete  
-Current Subtask: —  
-Overall Status: SUPPORTED PDF + image + text tools shipped; Office EXPERIMENTAL only (not in production)
+Current Step: Optional accounts foundation complete  
+Overall Status: Guest-first conversions + Supabase-ready account layer (unconfigured = guest)
 
-## Completed (this milestone)
+## Completed
 
-- WebP routes: jpg/png/webp conversions (browser canvas)
-- Image compress/resize: quality, output format, dimensions, before/after size UI
-- Homepage: Popular / PDF / Images / Text + deterministic dropzone suggestions
-- PDF compression: **PLANNED** — documented in `docs/PDF_COMPRESSION.md` (no public route)
-- E2E: representative conversion paths in `tests/e2e/conversions.spec.ts`
+- Root `pnpm lint`: shared ESLint for `packages/*/src` + `next lint` for web
+- `@udc/account-core`: validation, safe conversion metadata, export helpers
+- Supabase migrations + RLS (`supabase/migrations/`)
+- Account UI: sign-in, profile, favorites, history, preferences, privacy/data
+- Public `/privacy` page; `apps/web/.env.example`
+- Guest conversions unchanged; optional post-conversion account CTA (non-blocking)
 
-## Remaining (post-V1)
+## Not started
 
-- Deployment + hosting (COOP/COEP only if Office experiment resumes)
-- Optional accounts + privacy-safe user data (next product phase)
-- Office: `experiments/office-wasm` only — ~248MB WASM not in web bundle
+- Real Supabase project / production auth user deletion Edge Function
+- Deployment
 
-## Current Gate
+## Gate
 
-PASS (re-run verification after changes)
-
-## Blockers
-
-- Deployment auth
-
-## Latest Verification
-
-Run: `pnpm typecheck`, `lint`, `test`, `deps:arch`, `deps:circular`, `next build`, `test:e2e`
+Re-run verification after changes
 
 ## Exact Next Action
 
-**Optional accounts + privacy-safe user data** — do not start without explicit request.
+Create Supabase project + apply migrations when ready for live account QA (manual).
 
 ## Last Updated
 
-2026-09-27 — Lightweight V1 (WebP, image tools, homepage, E2E)
+2026-09-27 — Optional accounts + lint gate

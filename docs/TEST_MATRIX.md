@@ -30,13 +30,15 @@ Synthetic only — never real personal documents.
 - `pdf-engine`: merge 2 PDFs; split; rotate 90°
 - `image-engine`: png→jpg roundtrip size > 0
 - `text-engine`: txt→pdf byte length > 0
+- `account-core`: conversion payload forbidden keys; preference validation; display name sanitization
 
 ## E2E critical paths
 
 1. Homepage load → value prop + Popular section
 2. /extract-pdf-pages: multi-page fixture → blob download
 3. `conversions.spec.ts`: png→webp, webp→png, compress (size summary), resize, txt→pdf
-4. Mobile viewport: homepage usable (manual / future axe)
+4. Guest: `/merge-pdf` (or existing paths) without auth env — no blocking modals
+5. Mobile viewport: homepage usable (manual / future axe)
 
 ## Accessibility checks
 

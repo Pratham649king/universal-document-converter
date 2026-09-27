@@ -4,13 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm --filter @udc/pdf-engine --filter @udc/image-engine --filter @udc/text-engine --filter @udc/conversion-core --filter @udc/file-inspector --filter @udc/analytics run build && next build",
+    "build": "pnpm --filter @udc/pdf-engine --filter @udc/image-engine --filter @udc/text-engine --filter @udc/conversion-core --filter @udc/file-inspector --filter @udc/analytics --filter @udc/account-core run build && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "@udc/account-core": "workspace:*",
     "@udc/analytics": "workspace:*",
     "@udc/conversion-core": "workspace:*",
     "@udc/file-inspector": "workspace:*",

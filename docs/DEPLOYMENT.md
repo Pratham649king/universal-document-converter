@@ -16,8 +16,16 @@ No vendor lock-in for conversion logic (all client-side for V1 local tools).
 |----------|----------|-------------|
 | `NEXT_PUBLIC_SITE_URL` | Production | Canonical site URL for metadata |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | No | `false` default in V1 |
+| `NEXT_PUBLIC_SUPABASE_URL` | No | Optional accounts; guest mode if unset |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | No | Browser-safe anon key only |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Edge Functions / admin — **never** `NEXT_PUBLIC_` |
 
-No secrets required for local-only V1 core.
+Guest conversions work with no Supabase variables. Apply `supabase/migrations/*` before enabling accounts in production.
+
+### Account deletion (production)
+
+1. Client deletes `public` rows (RLS).
+2. Edge Function with service role deletes `auth.users` — verify end-to-end before marketing “full deletion”.
 
 ## Build commands
 

@@ -20,7 +20,12 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-xs text-stone-500">
+        <p className="mt-6 text-sm">
+          <Link href="/privacy" className="text-teal-800 hover:underline">
+            Privacy
+          </Link>
+        </p>
+        <p className="mt-4 text-xs text-stone-500">
           © {new Date().getFullYear()} Universal Document Converter
         </p>
       </div>

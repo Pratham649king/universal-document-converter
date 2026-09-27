@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { trackConversion } from "@udc/analytics";
 import type { ConversionToolId } from "@udc/conversion-core";
@@ -24,6 +25,7 @@ import {
   validatePdfForm,
   type PdfToolFormState,
 } from "@/components/converter/pdf-tool-fields";
+import { useAccount } from "@/contexts/account-context";
 
 type Phase = "idle" | "ready" | "converting" | "done" | "error";
 
@@ -57,6 +59,8 @@ function sizeSummary(original: number, output: number): string {
 }
 
 export function ConverterTool({ tool }: ConverterToolProps) {
+  const { recordConversion, status: accountStatus, configured: accountsOn } =
+    useAccount();
   const [files, setFiles] = useState<File[]>([]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
@@ -183,6 +187,16 @@ export function ConverterTool({ tool }: ConverterToolProps) {
       errorCode: result.errorCode,
     });
 
+    void recordConversion({
+      toolId: tool.id,
+      inputFormat: firstInspection.detectedFormat,
+      outputFormat: tool.category,
+      sizeBucket: firstInspection.sizeBucket,
+      durationMs: result.durationMs,
+      success: result.success,
+      engine: result.engineId ?? null,
+    });
+
     if (!result.success) {
       setPhase("error");
       setError(result.errorMessage ?? "Conversion failed.");
@@ -202,7 +216,7 @@ export function ConverterTool({ tool }: ConverterToolProps) {
     setDownloads(links);
     setPhase("done");
     setProgress(100);
-  }, [files, tool, pdfForm, pageCountHint, imageForm]);
+  }, [files, tool, pdfForm, pageCountHint, imageForm, recordConversion]);
 
   const dropHandlers = useMemo(
     () => ({
@@ -412,6 +426,20 @@ export function ConverterTool({ tool }: ConverterToolProps) {
           <p className="font-medium">{sizeSummary(originalBytes!, outputBytes)}</p>
         </div>
       )}
+
+      {phase === "done" &&
+        accountStatus === "guest" &&
+        accountsOn &&
+        downloads.length > 0 && (
+          <p className="text-sm text-stone-600 bg-stone-50 border border-stone-200 rounded-lg px-4 py-3">
+            Optional:{" "}
+            <Link href="/account/sign-in" className="text-teal-800 hover:underline">
+              create an account
+            </Link>{" "}
+            to save tool preferences and metadata-only history. Your download is
+            ready — nothing is blocked.
+          </p>
+        )}
 
       {downloads.length > 0 && (
         <div className="space-y-2">

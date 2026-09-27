@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FileStack } from "lucide-react";
+import { HeaderAccountLink } from "./header-account-link";
 
 export function SiteHeader() {
   return (
@@ -11,16 +12,14 @@ export function SiteHeader() {
           </span>
           <span className="text-base sm:text-lg">Universal Document Converter</span>
         </Link>
-        <nav className="hidden sm:flex items-center gap-6 text-sm text-stone-600">
-          <Link href="/merge-pdf" className="hover:text-teal-800 transition-colors">
+        <nav className="flex items-center gap-4 sm:gap-6 text-sm text-stone-600">
+          <Link href="/merge-pdf" className="hidden sm:inline hover:text-teal-800 transition-colors">
             Merge PDF
           </Link>
-          <Link href="/pdf-to-jpg" className="hover:text-teal-800 transition-colors">
-            PDF to JPG
+          <Link href="/privacy" className="hidden sm:inline hover:text-teal-800 transition-colors">
+            Privacy
           </Link>
-          <Link href="/jpg-to-pdf" className="hover:text-teal-800 transition-colors">
-            JPG to PDF
-          </Link>
+          <HeaderAccountLink />
         </nav>
       </div>
     </header>

@@ -4,13 +4,26 @@
 
 When a tool is marked **local processing**, the file content is not uploaded to our servers as part of that conversion.
 
-## Data we avoid storing (default)
+## Guest mode (default)
 
-- Document contents
-- Extracted text from user files
-- Original filenames (may contain PII)
-- Passwords
-- Confidential metadata from documents
+- All **SUPPORTED** conversion tools work without an account.
+- No server-side guest profile.
+- Optional non-sensitive image defaults may live in **localStorage** on the device (no filenames or file bytes).
+
+## Optional accounts
+
+Stored with user consent when Supabase is configured:
+
+| Stored | Not stored |
+|--------|------------|
+| Email (auth provider) | Converted files |
+| Optional display name | Original filenames |
+| Language preference | Document text / extracted content |
+| Image tool defaults | Passwords |
+| Favorite tool ids | Document metadata from files (title, author) |
+| Conversion metadata (formats, buckets, timing, success) | Marketing list (unless separately opted in) |
+
+Conversion history shows labels like “PDF to PNG · Completed · Today” — never `passport.pdf`.
 
 ## Local processing flow
 
@@ -18,51 +31,22 @@ When a tool is marked **local processing**, the file content is not uploaded to 
 User file → Browser memory → Conversion engine → Download blob
 ```
 
-No network request carries file bytes for local tools.
+## Server processing (future)
 
-## If server processing is ever required
+Explicit disclosure before upload, short retention, no training on user documents.
 
-- Explicit disclosure before upload
-- Temporary random job IDs
-- Short retention with automatic deletion
-- No training on user documents
-- No public URLs to user files
+## Analytics
 
-## Analytics (privacy-conscious)
+Off by default (`NEXT_PUBLIC_ANALYTICS_ENABLED`). No filenames, content, or fingerprinting. See `packages/analytics`.
 
-Permitted dimensions:
+## Cookies / auth
 
-- Input format category (e.g. `pdf`)
-- Output format category
-- Approximate size bucket (e.g. `<1MB`, `1-10MB`)
-- Page-count bucket where applicable
-- Processing duration ms
-- Success / failure / error code (non-content)
-- Engine name and version
-- Tool ID
+Supabase Auth may set session cookies when accounts are enabled. Essential only in V1.
 
-Not permitted:
+## Export & deletion
 
-- Full filenames
-- File hashes tied to identity (unless required for abuse prevention with disclosure)
-- Document text snippets
+Signed-in users can download JSON of stored account metadata and clear history or delete `public` table rows. Full auth user deletion needs production server verification — see `docs/DEPLOYMENT.md`.
 
-V1: analytics may be no-op or console-only until Step 8; architecture uses `packages/analytics` with opt-in respect for Do Not Track where feasible.
+## Legal
 
-## Cookies
-
-Essential cookies only in V1. No third-party ad trackers.
-
-## Accounts (future)
-
-Optional; stored preferences only with consent. Conversion history metadata (format, timestamp) — never file content by default.
-
-## Security alignment
-
-CSP, HTTPS in production, no embedding user HTML from documents into DOM without sanitization.
-
-## User-facing copy
-
-Tool pages state: *Processed in your browser. Your file is not uploaded for this tool.*
-
-When not true, copy must say otherwise prominently.
+Public copy: `/privacy`. Operator detail in this file; final legal review before launch.
