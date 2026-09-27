@@ -1,0 +1,72 @@
+{
+  "engine": "@matbee/libreoffice-converter",
+  "repository": "matbeedotcom/libreoffice-document-converter",
+  "license": "MPL-2.0",
+  "runtime": "node-subprocess",
+  "measuredAt": "2026-09-27T13:15:01.583Z",
+  "wasmAssets": [
+    {
+      "file": "soffice.wasm",
+      "bytes": 147416331
+    },
+    {
+      "file": "soffice.data",
+      "bytes": 99735918
+    },
+    {
+      "file": "soffice.js",
+      "bytes": 444153
+    }
+  ],
+  "totalWasmBytes": 247596402,
+  "coldInitThroughFirstConvertMs": 3637,
+  "results": [
+    {
+      "case": "DOCX→PDF",
+      "inputBytes": 8710,
+      "outputBytes": 26976,
+      "convertMs": 3626,
+      "outputValid": true,
+      "pdfPages": 2,
+      "mimeType": "application/pdf",
+      "error": null
+    },
+    {
+      "case": "XLSX→PDF",
+      "inputBytes": 7060,
+      "outputBytes": 8930,
+      "convertMs": 4124,
+      "outputValid": true,
+      "pdfPages": 2,
+      "mimeType": "application/pdf",
+      "error": null
+    },
+    {
+      "case": "PPTX→PDF",
+      "inputBytes": 50057,
+      "outputBytes": 9052,
+      "convertMs": 3736,
+      "outputValid": true,
+      "pdfPages": 2,
+      "mimeType": "application/pdf",
+      "error": null
+    },
+    {
+      "case": "DOCX→TXT",
+      "inputBytes": 8710,
+      "outputBytes": 60,
+      "convertMs": 3487,
+      "outputValid": true,
+      "pdfPages": null,
+      "mimeType": "text/plain",
+      "error": null
+    },
+    {
+      "case": "XLSX→CSV",
+      "inputBytes": 7060,
+      "convertMs": 2197,
+      "outputValid": false,
+      "error": "Cannot convert DOCX to CSV. Valid output formats for DOCX: pdf, docx, doc, odt, rtf, txt, html, png"
+    }
+  ]
+}

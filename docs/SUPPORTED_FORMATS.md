@@ -45,15 +45,19 @@ Only **SUPPORTED** tools may be production-ready and indexable in sitemap/SEO.
 |---------|-------|-------|--------|--------|------------|
 | txt-to-pdf | /txt-to-pdf | TXT | PDF | SUPPORTED | Local |
 
-## Office tools (V1 freeze: not advertised)
+## Office tools (not indexable — spike complete)
 
 | Tool ID | Input | Output | Status | Notes |
 |---------|-------|--------|--------|-------|
-| docx-to-pdf | DOCX | PDF | PLANNED | Step 7 feasibility |
-| word-to-pdf | DOC/DOCX | PDF | PLANNED | |
-| pdf-to-word | PDF | DOCX | PLANNED | |
-| xlsx-to-pdf | XLSX | PDF | PLANNED | |
-| pptx-to-pdf | PPTX | PDF | PLANNED | |
+| docx-to-pdf | DOCX | PDF | EXPERIMENTAL | LO WASM; see OFFICE_WASM_FEASIBILITY.md |
+| word-to-pdf | DOC/DOCX | PDF | EXPERIMENTAL | Desktop-oriented; ~248MB lazy runtime |
+| pdf-to-word | PDF | DOCX | NOT_RECOMMENDED | Low fidelity |
+| xlsx-to-pdf | XLSX | PDF | EXPERIMENTAL | Prototype measured |
+| pptx-to-pdf | PPTX | PDF | EXPERIMENTAL | Prototype measured |
+| odt-to-pdf | ODT | PDF | EXPERIMENTAL | Same engine class; not re-tested |
+| xlsx-to-csv | XLSX | CSV | EXPERIMENTAL | Lifecycle integration TBD |
+| docx-to-txt | DOCX | TXT | EXPERIMENTAL | Prototype measured |
+| csv-to-xlsx | CSV | XLSX | EXPERIMENTAL | Not re-tested in spike |
 
 ## Global limits (honest)
 

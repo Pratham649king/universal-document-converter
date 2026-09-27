@@ -42,15 +42,16 @@ Production dependencies vs development tooling. Update when adding packages or e
 | file-type | sindresorhus/file-type | Optional later | Good magic-byte lib; current inspector sufficient for V1 |
 | mmmagic | — | Rejected | Native bindings |
 
-### Researched — Office (Step 7)
+### Researched — Office (Step 7 — spike done)
 
 | Name | Repository | Verdict | Reason |
 |------|------------|---------|--------|
-| mammoth | mwilliamson/mammoth.js | Candidate | DOCX→HTML; not PDF fidelity |
-| SheetJS (xlsx) | SheetJS/sheetjs | Candidate | Spreadsheet parse; license review if commercial |
-| docx | dolanmiu/docx | Candidate | Create DOCX; not read fidelity |
-| LibreOffice WASM | Collabora/LO builds | Candidate | Large bundle; lazy-load only |
-| ONLYOFFICE | proprietary | Rejected | License/server |
+| **@matbee/libreoffice-converter** | matbeedotcom/libreoffice-document-converter | **Experimental prototype** | MPL-2.0; ~248MB WASM; DOCX/XLSX/PPTX→PDF OK in `experiments/office-wasm` |
+| zetajs | allotropia/zetajs | Alternative wrapper | MIT; needs LO/Zeta binaries + CDN |
+| mammoth | mwilliamson/mammoth.js | Rejected for PDF | DOCX→HTML only |
+| SheetJS (xlsx) | SheetJS/sheetjs | Supplement only | CSV/XLSX helpers; not PDF engine |
+| docx / exceljs / pptxgenjs | — | Dev only | Synthetic fixtures in experiment |
+| ONLYOFFICE | proprietary | Rejected | Server-centric |
 
 ### Researched — OCR (later)
 
