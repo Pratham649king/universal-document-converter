@@ -1,0 +1,22 @@
+{
+  "name": "universal-document-converter",
+  "private": true,
+  "packageManager": "pnpm@11.2.2",
+  "scripts": {
+    "dev": "pnpm --filter @udc/web dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test",
+    "test:e2e": "pnpm --filter @udc/web test:e2e",
+    "deps:arch": "depcruise packages apps/web/src --config .dependency-cruiser.cjs",
+    "deps:circular": "madge --circular --extensions ts,tsx packages apps/web/src"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^16.10.0",
+    "madge": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

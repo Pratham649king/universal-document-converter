@@ -1,0 +1,62 @@
+# Supported Formats — Source of Truth
+
+Statuses: `PLANNED` | `EXPERIMENTAL` | `SUPPORTED` | `DISABLED`
+
+Only **SUPPORTED** tools may be production-ready and indexable in sitemap/SEO.
+
+## PDF tools
+
+| Tool ID | Route | Input | Output | Status | Processing |
+|---------|-------|-------|--------|--------|------------|
+| pdf-to-jpg | /pdf-to-jpg | PDF | JPG | SUPPORTED | Local (pdfjs) |
+| pdf-to-png | /pdf-to-png | PDF | PNG | SUPPORTED | Local |
+| pdf-to-txt | /pdf-to-text | PDF | TXT | SUPPORTED | Local |
+| jpg-to-pdf | /jpg-to-pdf | JPG | PDF | SUPPORTED | Local |
+| png-to-pdf | /png-to-pdf | PNG | PDF | SUPPORTED | Local |
+| images-to-pdf | /images-to-pdf | JPG, PNG | PDF | SUPPORTED | Local |
+| merge-pdf | /merge-pdf | PDF | PDF | SUPPORTED | Local |
+| split-pdf | /split-pdf | PDF | PDF | SUPPORTED | Local |
+| rotate-pdf | /rotate-pdf | PDF | PDF | SUPPORTED | Local |
+| reorder-pdf | /reorder-pdf | PDF | PDF | PLANNED | UI for page order pending |
+| extract-pdf-pages | /extract-pdf-pages | PDF | PDF | PLANNED | Engine ready; route pending |
+| delete-pdf-pages | /delete-pdf-pages | PDF | PDF | PLANNED | Engine ready; route pending |
+| add-page-numbers | /add-page-numbers | PDF | PDF | PLANNED | Engine ready; route pending |
+| add-watermark | /add-watermark | PDF | PDF | PLANNED | Engine ready; route pending |
+| edit-pdf-metadata | /edit-pdf-metadata | PDF | PDF | PLANNED | Engine ready; route pending |
+| compress-pdf | /compress-pdf | PDF | PDF | PLANNED | Honest limits; route pending |
+| unlock-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |
+| protect-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |
+
+## Image tools
+
+| Tool ID | Route | Input | Output | Status | Processing |
+|---------|-------|-------|--------|--------|------------|
+| jpg-to-png | /jpg-to-png | JPG | PNG | SUPPORTED | Local |
+| png-to-jpg | /png-to-jpg | PNG | JPG | SUPPORTED | Local |
+| webp-to-png | /webp-to-png | WebP | PNG | PLANNED | Engine capable; route pending |
+| png-to-webp | /png-to-webp | PNG | WebP | PLANNED | Route pending |
+| jpg-to-webp | /jpg-to-webp | JPG | WebP | PLANNED | Route pending |
+| compress-image | /compress-image | JPG, PNG, WebP | Same | SUPPORTED | Local |
+| resize-image | /resize-image | JPG, PNG, WebP | Same | SUPPORTED | Local |
+
+## Text tools
+
+| Tool ID | Route | Input | Output | Status | Processing |
+|---------|-------|-------|--------|--------|------------|
+| txt-to-pdf | /txt-to-pdf | TXT | PDF | SUPPORTED | Local |
+
+## Office tools (V1 freeze: not advertised)
+
+| Tool ID | Input | Output | Status | Notes |
+|---------|-------|--------|--------|-------|
+| docx-to-pdf | DOCX | PDF | PLANNED | Step 7 feasibility |
+| word-to-pdf | DOC/DOCX | PDF | PLANNED | |
+| pdf-to-word | PDF | DOCX | PLANNED | |
+| xlsx-to-pdf | XLSX | PDF | PLANNED | |
+| pptx-to-pdf | PPTX | PDF | PLANNED | |
+
+## Global limits (honest)
+
+- Max practical file size: device RAM (default inspector cap 200 MB with user-facing message)
+- Encrypted PDFs: may fail with clear message
+- PDF text extraction: not OCR for scanned pages

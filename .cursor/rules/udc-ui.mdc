@@ -1,0 +1,15 @@
+---
+description: UI standards for Universal Document Converter (use on UI/UX tasks only)
+globs: apps/web/**/*.tsx,apps/web/**/*.css
+alwaysApply: false
+---
+
+# UDC UI standards
+
+- Preserve warm neutral palette (`#f3f0ea` background, teal accents) — not generic AI dashboard gradients.
+- Primary flow: drop file → convert → download; privacy badge on local tools.
+- Spacing: generous padding on dropzone; clear hierarchy (H1 tool title, short description).
+- States: loading progress bar, cancel, error (plain language), success downloads list.
+- a11y: visible focus, labels on file input, progressbar ARIA, semantic headings.
+- Mobile-first: touch targets ≥44px; stack actions on narrow screens.
+- Do not add shadcn wholesale unless a task needs it; match existing Tailwind patterns in `converter-tool.tsx`.
