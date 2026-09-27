@@ -23,7 +23,7 @@ Only **SUPPORTED** tools may be production-ready and indexable in sitemap/SEO.
 | add-page-numbers | /add-page-numbers | PDF | PDF | SUPPORTED | Local |
 | add-watermark | /watermark-pdf | PDF | PDF | SUPPORTED | Local |
 | edit-pdf-metadata | /edit-pdf-metadata | PDF | PDF | SUPPORTED | Local |
-| compress-pdf | /compress-pdf | PDF | PDF | PLANNED | Honest limits; route pending |
+| compress-pdf | — | PDF | PDF | PLANNED | No public route; see docs/PDF_COMPRESSION.md |
 | unlock-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |
 | protect-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |
 
@@ -33,11 +33,12 @@ Only **SUPPORTED** tools may be production-ready and indexable in sitemap/SEO.
 |---------|-------|-------|--------|--------|------------|
 | jpg-to-png | /jpg-to-png | JPG | PNG | SUPPORTED | Local |
 | png-to-jpg | /png-to-jpg | PNG | JPG | SUPPORTED | Local |
-| webp-to-png | /webp-to-png | WebP | PNG | PLANNED | Engine capable; route pending |
-| png-to-webp | /png-to-webp | PNG | WebP | PLANNED | Route pending |
-| jpg-to-webp | /jpg-to-webp | JPG | WebP | PLANNED | Route pending |
-| compress-image | /compress-image | JPG, PNG, WebP | Same | SUPPORTED | Local |
-| resize-image | /resize-image | JPG, PNG, WebP | Same | SUPPORTED | Local |
+| webp-to-png | /webp-to-png | WebP | PNG | SUPPORTED | Local (canvas) |
+| png-to-webp | /png-to-webp | PNG | WebP | SUPPORTED | Local |
+| jpg-to-webp | /jpg-to-webp | JPG | WebP | SUPPORTED | Local |
+| webp-to-jpg | /webp-to-jpg | WebP | JPG | SUPPORTED | Local |
+| compress-image | /compress-image | JPG, PNG, WebP | JPG/PNG/WebP | SUPPORTED | Local; may not shrink every file |
+| resize-image | /resize-image | JPG, PNG, WebP | JPG/PNG/WebP | SUPPORTED | Local; width/height + aspect ratio |
 
 ## Text tools
 

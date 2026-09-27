@@ -1,44 +1,39 @@
 # PROJECT STATUS
 
-Current Step: 7 complete (Office spike); Step 10 next  
-Current Subtask: Browser LO worker prototype or WebP/compress-pdf routes  
-Overall Status: PDF V1 shipped in repo; Office EXPERIMENTAL only
+Current Step: Lightweight V1 tool surface complete  
+Current Subtask: —  
+Overall Status: SUPPORTED PDF + image + text tools shipped; Office EXPERIMENTAL only (not in production)
 
-## Completed
+## Completed (this milestone)
 
-- Step 7: `docs/OFFICE_WASM_FEASIBILITY.md`, `experiments/office-wasm/`, benchmark results
-- Decision **C — hybrid** (lazy local LO WASM + future disclosed server fallback)
+- WebP routes: jpg/png/webp conversions (browser canvas)
+- Image compress/resize: quality, output format, dimensions, before/after size UI
+- Homepage: Popular / PDF / Images / Text + deterministic dropzone suggestions
+- PDF compression: **PLANNED** — documented in `docs/PDF_COMPRESSION.md` (no public route)
+- E2E: representative conversion paths in `tests/e2e/conversions.spec.ts`
 
-## In Progress
+## Remaining (post-V1)
 
-- None
-
-## Remaining
-
-- Office: browser COOP/COEP prototype, `office-engine` package (not production routes)
-- WebP routes, compress-pdf, deployment
+- Deployment + hosting (COOP/COEP only if Office experiment resumes)
+- Optional accounts + privacy-safe user data (next product phase)
+- Office: `experiments/office-wasm` only — ~248MB WASM not in web bundle
 
 ## Current Gate
 
-IN PROGRESS
+PASS (re-run verification after changes)
 
 ## Blockers
 
-- Deployment auth; Office production blocked on hosting + mobile matrix
+- Deployment auth
 
 ## Latest Verification
 
-TypeScript: PASS (run after spike)  
-Lint: PASS  
-Unit Tests: PASS  
-E2E: PASS  
-Production Build: PASS  
-deps:arch / deps:circular: PASS
+Run: `pnpm typecheck`, `lint`, `test`, `deps:arch`, `deps:circular`, `next build`, `test:e2e`
 
 ## Exact Next Action
 
-Implement browser-side LO worker proof in `experiments/` OR ship WebP/compress-pdf (product priority). Do not index Office tools.
+**Optional accounts + privacy-safe user data** — do not start without explicit request.
 
 ## Last Updated
 
-2026-09-27 — Office/WASM feasibility spike
+2026-09-27 — Lightweight V1 (WebP, image tools, homepage, E2E)

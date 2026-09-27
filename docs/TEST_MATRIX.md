@@ -33,11 +33,10 @@ Synthetic only — never real personal documents.
 
 ## E2E critical paths
 
-1. Homepage load → file picker visible
-2. /merge-pdf: upload 2 PDFs → merge → download
-3. /jpg-to-pdf: upload image → PDF download
-4. /pdf-to-jpg: upload PDF → image download (first page minimum)
-5. Mobile viewport: homepage usable
+1. Homepage load → value prop + Popular section
+2. /extract-pdf-pages: multi-page fixture → blob download
+3. `conversions.spec.ts`: png→webp, webp→png, compress (size summary), resize, txt→pdf
+4. Mobile viewport: homepage usable (manual / future axe)
 
 ## Accessibility checks
 

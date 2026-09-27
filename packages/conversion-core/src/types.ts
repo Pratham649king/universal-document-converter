@@ -30,6 +30,7 @@ export type ConversionToolId =
   | "webp-to-png"
   | "png-to-webp"
   | "jpg-to-webp"
+  | "webp-to-jpg"
   | "compress-image"
   | "resize-image"
   | "txt-to-pdf";
@@ -55,6 +56,12 @@ export interface ConversionOptions {
   /** Max width/height for resize */
   maxWidth?: number;
   maxHeight?: number;
+  /** Explicit resize target (pixels) */
+  targetWidth?: number;
+  targetHeight?: number;
+  preserveAspectRatio?: boolean;
+  /** compress-image: force output encoding */
+  imageOutputFormat?: "auto" | "jpeg" | "png" | "webp";
   /** Watermark text */
   watermarkText?: string;
   watermarkOpacity?: number;
@@ -144,6 +151,7 @@ export function formatForTool(toolId: ConversionToolId): {
     "webp-to-png": { inputs: ["webp"], output: "png" },
     "png-to-webp": { inputs: ["png"], output: "webp" },
     "jpg-to-webp": { inputs: ["jpeg"], output: "webp" },
+    "webp-to-jpg": { inputs: ["webp"], output: "jpeg" },
     "compress-image": { inputs: ["jpeg", "png", "webp"], output: "jpeg" },
     "resize-image": { inputs: ["jpeg", "png", "webp"], output: "jpeg" },
     "txt-to-pdf": { inputs: ["text"], output: "pdf" },

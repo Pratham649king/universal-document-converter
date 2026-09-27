@@ -11,7 +11,8 @@
     "test:e2e": "pnpm --filter @udc/web test:e2e",
     "deps:arch": "depcruise packages apps/web/src --config .dependency-cruiser.cjs",
     "deps:circular": "madge --circular --extensions ts,tsx packages apps/web/src",
-    "fixtures:pdf": "node scripts/generate-pdf-fixtures.mjs"
+    "fixtures:pdf": "node scripts/generate-pdf-fixtures.mjs",
+    "fixtures:images": "node scripts/generate-image-fixtures.mjs"
   },
   "devDependencies": {
     "dependency-cruiser": "^16.10.0",

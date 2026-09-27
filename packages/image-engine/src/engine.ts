@@ -7,6 +7,7 @@ import type {
   ConversionResult,
   ConversionToolId,
 } from "@udc/conversion-core";
+import { computeResizeDimensions } from "./dimensions.js";
 
 const IMAGE_TOOLS: ConversionToolId[] = [
   "jpg-to-png",
@@ -14,13 +15,14 @@ const IMAGE_TOOLS: ConversionToolId[] = [
   "webp-to-png",
   "png-to-webp",
   "jpg-to-webp",
+  "webp-to-jpg",
   "compress-image",
   "resize-image",
 ];
 
 export const imageEngine: ConversionEngine = {
   id: "image-engine",
-  version: "0.0.1",
+  version: "0.0.2",
   supports(toolId) {
     return IMAGE_TOOLS.includes(toolId);
   },
@@ -44,6 +46,8 @@ async function run(
     return fail(started, inspection.errorMessage ?? "Invalid file.", "invalid_input");
   }
 
+  const warnings: string[] = [];
+
   try {
     const { toolId } = input;
     let output: ConversionOutputFile;
@@ -64,6 +68,9 @@ async function run(
       case "jpg-to-webp":
         output = await convertImage(file, "image/webp", "webp", options, 0.9);
         break;
+      case "webp-to-jpg":
+        output = await convertImage(file, "image/jpeg", "jpg", options, 0.92);
+        break;
       case "compress-image":
         output = await compressImage(file, options);
         break;
@@ -74,16 +81,23 @@ async function run(
         return fail(started, "Unsupported image tool.", "unsupported_tool");
     }
 
+    if (output.blob.size > file.size) {
+      warnings.push(
+        "The output file is larger than the original. Try a lower quality or different format.",
+      );
+    }
+
     return {
       success: true,
       outputs: [output],
       durationMs: performance.now() - started,
-      warnings: [],
+      warnings,
       processingLocation: "local",
       engineId: "image-engine",
     };
-  } catch {
-    return fail(started, "Image conversion failed.", "conversion_failed");
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Image conversion failed.";
+    return fail(started, msg, "conversion_failed");
   }
 }
 
@@ -104,6 +118,10 @@ async function convertImage(
   canvas.height = bitmap.height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
+  if (mime === "image/jpeg") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
   ctx.drawImage(bitmap, 0, 0);
   bitmap.close();
   const q = options.quality ?? defaultQuality;
@@ -111,23 +129,28 @@ async function convertImage(
   return { blob, mimeType: mime, suggestedFilename: `converted.${ext}` };
 }
 
+function resolveOutputMime(
+  inspection: Awaited<ReturnType<typeof inspectFile>>,
+  format: ConversionOptions["imageOutputFormat"],
+): { mime: string; ext: string } {
+  if (format === "jpeg") return { mime: "image/jpeg", ext: "jpg" };
+  if (format === "png") return { mime: "image/png", ext: "png" };
+  if (format === "webp") return { mime: "image/webp", ext: "webp" };
+  if (inspection.detectedFormat === "png") {
+    return { mime: "image/png", ext: "png" };
+  }
+  if (inspection.detectedFormat === "webp") {
+    return { mime: "image/webp", ext: "webp" };
+  }
+  return { mime: "image/jpeg", ext: "jpg" };
+}
+
 async function compressImage(
   file: File,
   options: ConversionOptions,
 ): Promise<ConversionOutputFile> {
   const inspection = await inspectFile(file);
-  const mime =
-    inspection.detectedFormat === "png"
-      ? "image/png"
-      : inspection.detectedFormat === "webp"
-        ? "image/webp"
-        : "image/jpeg";
-  const ext =
-    inspection.detectedFormat === "png"
-      ? "png"
-      : inspection.detectedFormat === "webp"
-        ? "webp"
-        : "jpg";
+  const { mime, ext } = resolveOutputMime(inspection, options.imageOutputFormat);
   const q = options.quality ?? 0.75;
   return convertImage(file, mime, ext, options, q);
 }
@@ -136,12 +159,16 @@ async function resizeImage(
   file: File,
   options: ConversionOptions,
 ): Promise<ConversionOutputFile> {
-  const maxW = options.maxWidth ?? 1920;
-  const maxH = options.maxHeight ?? 1920;
   const bitmap = await loadImageBitmap(file);
-  const ratio = Math.min(maxW / bitmap.width, maxH / bitmap.height, 1);
-  const w = Math.max(1, Math.round(bitmap.width * ratio));
-  const h = Math.max(1, Math.round(bitmap.height * ratio));
+  const { width: w, height: h } = computeResizeDimensions({
+    sourceWidth: bitmap.width,
+    sourceHeight: bitmap.height,
+    targetWidth: options.targetWidth,
+    targetHeight: options.targetHeight,
+    maxWidth: options.maxWidth,
+    maxHeight: options.maxHeight,
+    preserveAspectRatio: options.preserveAspectRatio ?? true,
+  });
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -150,9 +177,7 @@ async function resizeImage(
   ctx.drawImage(bitmap, 0, 0, w, h);
   bitmap.close();
   const inspection = await inspectFile(file);
-  const mime =
-    inspection.detectedFormat === "png" ? "image/png" : "image/jpeg";
-  const ext = inspection.detectedFormat === "png" ? "png" : "jpg";
+  const { mime, ext } = resolveOutputMime(inspection, options.imageOutputFormat);
   const blob = await canvasToBlob(canvas, mime, options.quality ?? 0.9);
   return { blob, mimeType: mime, suggestedFilename: `resized.${ext}` };
 }

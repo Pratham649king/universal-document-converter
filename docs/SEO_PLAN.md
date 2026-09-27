@@ -14,8 +14,11 @@ Build high-intent landing pages for conversions that are **SUPPORTED** in `SUPPO
 6. /merge-pdf
 7. /split-pdf
 8. /rotate-pdf
-9. /compress-pdf (only when tool honestly works)
-10. /txt-to-pdf
+9. /txt-to-pdf
+10. /jpg-to-webp, /png-to-webp, /webp-to-jpg, /webp-to-png
+11. /compress-image, /resize-image
+
+/compress-pdf — **do not index** until docs/PDF_COMPRESSION.md criteria met.
 
 Defer indexing for Office routes until EXPERIMENTAL → SUPPORTED.
 

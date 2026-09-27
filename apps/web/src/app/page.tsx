@@ -1,30 +1,74 @@
 import Link from "next/link";
 import { ArrowRight, Lock, Sparkles, Zap } from "lucide-react";
+import { HomeDropzone } from "@/components/home/home-dropzone";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { getSupportedTools } from "@/config/tools";
+import {
+  getPopularTools,
+  getToolsByCategory,
+} from "@/config/tool-discovery";
+
+const CATEGORY_LABELS: Record<"pdf" | "image" | "text", string> = {
+  pdf: "PDF",
+  image: "Images",
+  text: "Text",
+};
+
+function ToolGrid({ tools }: { tools: ReturnType<typeof getPopularTools> }) {
+  if (!tools.length) return null;
+  return (
+    <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <li key={tool.id}>
+          <Link
+            href={tool.path}
+            className="group flex items-center justify-between rounded-xl border border-stone-200 bg-white px-4 py-4 hover:border-teal-600/40 hover:shadow-md transition-all min-h-[44px]"
+          >
+            <span>
+              <span className="font-medium text-stone-900 group-hover:text-teal-900">
+                {tool.title}
+              </span>
+              <span className="block text-xs text-stone-500 mt-0.5 line-clamp-2">
+                {tool.description}
+              </span>
+            </span>
+            <ArrowRight
+              className="h-4 w-4 shrink-0 text-stone-400 group-hover:text-teal-700"
+              aria-hidden
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function HomePage() {
-  const tools = getSupportedTools();
+  const popular = getPopularTools();
+  const categories = (["pdf", "image", "text"] as const).map((cat) => ({
+    id: cat,
+    label: CATEGORY_LABELS[cat],
+    tools: getToolsByCategory(cat),
+  }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f3f0ea]">
+    <div className="min-h-screen flex flex-col bg-[#f3f0ea] overflow-x-hidden">
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
           <div className="max-w-2xl">
             <p className="text-sm font-medium uppercase tracking-wider text-teal-800">
-              Free · Private · Local-first
+              Free · No account · Processed on your device
             </p>
             <h1
-              className="mt-3 font-serif text-4xl sm:text-5xl font-semibold text-stone-900 leading-tight"
+              className="mt-3 font-serif text-3xl sm:text-5xl font-semibold text-stone-900 leading-tight"
             >
-              Convert documents without sending them to the cloud
+              Convert PDFs and images without uploading them
             </h1>
-            <p className="mt-5 text-lg text-stone-600 leading-relaxed">
-              Drop a file, pick a tool, download the result. No forced signup. No
-              artificial daily limits for browser-based conversions. No watermarks on
-              your files.
+            <p className="mt-5 text-base sm:text-lg text-stone-600 leading-relaxed">
+              Free online tools for PDF and image conversion. Files stay on your
+              device whenever a tool runs in your browser — no signup, no
+              watermarks, no artificial daily limits for local conversions.
             </p>
           </div>
 
@@ -32,18 +76,18 @@ export default function HomePage() {
             {[
               {
                 icon: Lock,
-                title: "Files stay on your device",
-                text: "Local tools process files in your browser — not uploaded.",
+                title: "Processed on your device",
+                text: "Supported tools run in your browser. Nothing is uploaded to our servers.",
               },
               {
                 icon: Zap,
-                title: "No daily quota",
-                text: "We do not cap how often you convert locally.",
+                title: "Free to use",
+                text: "No account required. Use the tools as often as you need.",
               },
               {
                 icon: Sparkles,
                 title: "No watermarks",
-                text: "Downloads are yours, without branding stamped on them.",
+                text: "Downloads are yours — we do not stamp branding on your files.",
               },
             ].map((item) => (
               <div
@@ -57,37 +101,24 @@ export default function HomePage() {
             ))}
           </div>
 
+          <HomeDropzone />
+
           <div className="mt-14">
-            <h2 className="text-xl font-semibold text-stone-900">Popular tools</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {tools.map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.path}
-                    className="group flex items-center justify-between rounded-xl border border-stone-200 bg-white px-4 py-4 hover:border-teal-600/40 hover:shadow-md transition-all"
-                  >
-                    <span>
-                      <span className="font-medium text-stone-900 group-hover:text-teal-900">
-                        {tool.title}
-                      </span>
-                      <span className="block text-xs text-stone-500 mt-0.5 line-clamp-1">
-                        {tool.description}
-                      </span>
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-stone-400 group-hover:text-teal-700"
-                      aria-hidden
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 className="text-xl font-semibold text-stone-900">Popular</h2>
+            <ToolGrid tools={popular} />
           </div>
 
+          {categories.map(({ id, label, tools }) => (
+            <div key={id} className="mt-12">
+              <h2 className="text-xl font-semibold text-stone-900">{label}</h2>
+              <ToolGrid tools={tools} />
+            </div>
+          ))}
+
           <p className="mt-10 text-xs text-stone-500 max-w-xl">
-            “Unlimited” does not mean physically unlimited file size — browser and
-            device memory still apply. We are honest about what runs locally versus
-            what may need a server in the future.
+            Large files are limited by your device memory, not by hidden quotas.
+            Office formats (Word, Excel) are not offered on this site yet — see our
+            docs for the experimental WASM research.
           </p>
         </section>
       </main>
