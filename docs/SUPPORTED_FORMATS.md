@@ -17,12 +17,12 @@ Only **SUPPORTED** tools may be production-ready and indexable in sitemap/SEO.
 | merge-pdf | /merge-pdf | PDF | PDF | SUPPORTED | Local |
 | split-pdf | /split-pdf | PDF | PDF | SUPPORTED | Local |
 | rotate-pdf | /rotate-pdf | PDF | PDF | SUPPORTED | Local |
-| reorder-pdf | /reorder-pdf | PDF | PDF | PLANNED | UI for page order pending |
-| extract-pdf-pages | /extract-pdf-pages | PDF | PDF | PLANNED | Engine ready; route pending |
-| delete-pdf-pages | /delete-pdf-pages | PDF | PDF | PLANNED | Engine ready; route pending |
-| add-page-numbers | /add-page-numbers | PDF | PDF | PLANNED | Engine ready; route pending |
-| add-watermark | /add-watermark | PDF | PDF | PLANNED | Engine ready; route pending |
-| edit-pdf-metadata | /edit-pdf-metadata | PDF | PDF | PLANNED | Engine ready; route pending |
+| reorder-pdf | /reorder-pdf-pages | PDF | PDF | SUPPORTED | Local |
+| extract-pdf-pages | /extract-pdf-pages | PDF | PDF | SUPPORTED | Local |
+| delete-pdf-pages | /delete-pdf-pages | PDF | PDF | SUPPORTED | Local |
+| add-page-numbers | /add-page-numbers | PDF | PDF | SUPPORTED | Local |
+| add-watermark | /watermark-pdf | PDF | PDF | SUPPORTED | Local |
+| edit-pdf-metadata | /edit-pdf-metadata | PDF | PDF | SUPPORTED | Local |
 | compress-pdf | /compress-pdf | PDF | PDF | PLANNED | Honest limits; route pending |
 | unlock-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |
 | protect-pdf | — | PDF | PDF | DISABLED | Until reliable + tested |

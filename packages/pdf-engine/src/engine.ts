@@ -7,7 +7,15 @@ import type {
   ConversionResult,
   ConversionToolId,
 } from "@udc/conversion-core";
-import { PDFDocument, degrees, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument, degrees } from "pdf-lib";
+import {
+  addPageNumbersToFile,
+  addWatermarkToFile,
+  deletePagesFromFile,
+  editMetadataOnFile,
+  extractPagesFromFile,
+  reorderPagesFromFile,
+} from "./page-ops.js";
 import { loadPdfDocument, getPdfjs } from "./pdfjs.js";
 
 const PDF_TOOLS: ConversionToolId[] = [
@@ -79,22 +87,22 @@ async function runConversion(
         outputs = [await rotatePdf(primary!, options)];
         break;
       case "reorder-pdf":
-        outputs = [await reorderPdf(primary!, options)];
+        outputs = [await reorderPagesFromFile(primary!, options)];
         break;
       case "extract-pdf-pages":
-        outputs = [await extractPages(primary!, options)];
+        outputs = [await extractPagesFromFile(primary!, options)];
         break;
       case "delete-pdf-pages":
-        outputs = [await deletePages(primary!, options)];
+        outputs = [await deletePagesFromFile(primary!, options)];
         break;
       case "add-page-numbers":
-        outputs = [await addPageNumbers(primary!, options)];
+        outputs = [await addPageNumbersToFile(primary!, options)];
         break;
       case "add-watermark":
-        outputs = [await addWatermark(primary!, options)];
+        outputs = [await addWatermarkToFile(primary!, options)];
         break;
       case "edit-pdf-metadata":
-        outputs = [await editMetadata(primary!, options)];
+        outputs = [await editMetadataOnFile(primary!, options)];
         break;
       case "compress-pdf":
         outputs = [await savePdf(primary!, options, "compressed.pdf")];
@@ -228,123 +236,6 @@ async function rotatePdf(
   }
   const out = await doc.save();
   return blobOutput(out, "application/pdf", "rotated.pdf");
-}
-
-async function reorderPdf(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const order = options.pageOrder;
-  if (!order?.length) throw new Error("Page order is required.");
-  const bytes = await readArrayBuffer(file);
-  const src = await PDFDocument.load(bytes);
-  const count = src.getPageCount();
-  const indices = order.map((n) => n - 1);
-  if (indices.some((i) => i < 0 || i >= count)) {
-    throw new Error("Invalid page order.");
-  }
-  const doc = await PDFDocument.create();
-  const pages = await doc.copyPages(src, indices);
-  for (const p of pages) doc.addPage(p);
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "reordered.pdf");
-}
-
-async function extractPages(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const nums = options.pageNumbers;
-  if (!nums?.length) throw new Error("Select at least one page to extract.");
-  const bytes = await readArrayBuffer(file);
-  const src = await PDFDocument.load(bytes);
-  const indices = nums.map((n) => n - 1);
-  const doc = await PDFDocument.create();
-  const pages = await doc.copyPages(src, indices);
-  for (const p of pages) doc.addPage(p);
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "extracted.pdf");
-}
-
-async function deletePages(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const toDelete = new Set(options.pageNumbers ?? []);
-  if (!toDelete.size) throw new Error("Select pages to delete.");
-  const bytes = await readArrayBuffer(file);
-  const src = await PDFDocument.load(bytes);
-  const count = src.getPageCount();
-  const keep: number[] = [];
-  for (let i = 0; i < count; i++) {
-    if (!toDelete.has(i + 1)) keep.push(i);
-  }
-  if (keep.length === 0) throw new Error("Cannot delete all pages.");
-  const doc = await PDFDocument.create();
-  const pages = await doc.copyPages(src, keep);
-  for (const p of pages) doc.addPage(p);
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "edited.pdf");
-}
-
-async function addPageNumbers(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const start = options.pageNumberStart ?? 1;
-  const bytes = await readArrayBuffer(file);
-  const doc = await PDFDocument.load(bytes);
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const pages = doc.getPages();
-  pages.forEach((page, idx) => {
-    const { width } = page.getSize();
-    const text = String(start + idx);
-    page.drawText(text, {
-      x: width / 2 - text.length * 3,
-      y: 24,
-      size: 10,
-      font,
-      color: rgb(0.2, 0.2, 0.2),
-    });
-  });
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "numbered.pdf");
-}
-
-async function addWatermark(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const text = options.watermarkText?.trim() || "DRAFT";
-  const bytes = await readArrayBuffer(file);
-  const doc = await PDFDocument.load(bytes);
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
-  for (const page of doc.getPages()) {
-    const { width, height } = page.getSize();
-    page.drawText(text, {
-      x: width * 0.2,
-      y: height * 0.5,
-      size: 48,
-      font,
-      color: rgb(0.75, 0.75, 0.75),
-      rotate: degrees(45),
-      opacity: 0.35,
-    });
-  }
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "watermarked.pdf");
-}
-
-async function editMetadata(
-  file: File,
-  options: ConversionOptions,
-): Promise<ConversionOutputFile> {
-  const bytes = await readArrayBuffer(file);
-  const doc = await PDFDocument.load(bytes);
-  if (options.pdfTitle) doc.setTitle(options.pdfTitle);
-  if (options.pdfAuthor) doc.setAuthor(options.pdfAuthor);
-  const out = await doc.save();
-  return blobOutput(out, "application/pdf", "metadata.pdf");
 }
 
 async function savePdf(

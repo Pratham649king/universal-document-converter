@@ -44,6 +44,8 @@ export interface ConversionOptions {
   rotationDegrees?: 90 | 180 | 270;
   /** 1-based page indices for extract/delete */
   pageNumbers?: number[];
+  /** Human page spec e.g. `1,3-5` — parsed in engine if pageNumbers omitted */
+  pageRangeSpec?: string;
   /** Page order (1-based) for reorder */
   pageOrder?: number[];
   /** Split: one PDF per page vs ranges */
@@ -55,10 +57,17 @@ export interface ConversionOptions {
   maxHeight?: number;
   /** Watermark text */
   watermarkText?: string;
+  watermarkOpacity?: number;
+  watermarkFontSize?: number;
+  watermarkPosition?: "center" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
   /** Page number label start */
   pageNumberStart?: number;
+  pageNumberFontSize?: number;
+  pageNumberPosition?: "bottom-center" | "bottom-left" | "bottom-right" | "top-center";
   pdfTitle?: string;
   pdfAuthor?: string;
+  pdfSubject?: string;
+  pdfKeywords?: string[];
   /** DPI for PDF rasterization */
   rasterDpi?: number;
   signal?: AbortSignal;

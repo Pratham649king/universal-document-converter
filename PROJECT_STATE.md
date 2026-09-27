@@ -1,23 +1,23 @@
 # PROJECT STATUS
 
-Current Step: 6 done; Step 9 partial; Step 10 next  
-Current Subtask: Expose remaining PDF tool routes + fixture tests  
-Overall Status: Local app works; not deployed
+Current Step: 9 partial; Step 10 next  
+Current Subtask: Office/WASM feasibility spike  
+Overall Status: V1 PDF tool surface complete; not deployed
 
 ## Completed
 
-- Monorepo, 14 tool routes, engines, lazy `convertForTool()`, SEO sitemap/robots
-- Tooling checkpoint: `AGENTS.md` token rules, `OPEN_SOURCE_INVENTORY.md`, `deps:arch` / `deps:circular`
+- Six PDF tools routed: extract, delete, reorder, watermark, page numbers, metadata
+- Shared `page-range` parser in `@udc/conversion-core`; PDF ops in `@udc/pdf-engine`
+- Synthetic fixtures script + unit/E2E PDF tests
 
 ## In Progress
 
-- PDF routes not yet wired (extract, watermark, metadata, etc. — engine code exists)
-- E2E beyond homepage
+- None
 
 ## Remaining
 
-- Steps 7–8, 10–12 (Office spike, accounts, hardening, deploy)
-- WebP tool routes
+- Step 7 Office WASM spike
+- WebP routes, compress-pdf route, deployment
 
 ## Current Gate
 
@@ -31,26 +31,20 @@ IN PROGRESS
 
 TypeScript: PASS  
 Lint: PASS  
-Unit Tests: PASS (`file-inspector`)  
-E2E: PASS (homepage)  
+Unit Tests: PASS (file-inspector, conversion-core, pdf-engine)  
+E2E: PASS (homepage + PDF extract)  
 Production Build: PASS  
 deps:arch / deps:circular: PASS
 
 ## Known Issues
 
-- `strict-dep-builds=false` in `.npmrc` for this Windows/pnpm setup
-- `apps/web` lists engine packages as deps for bundling (imports are dynamic in `converter.ts`)
-
-## Architecture Decisions
-
-- UI → `convertForTool()` only; engines in `packages/*-engine`
+- Reorder UI uses up/down buttons (no drag-drop)
+- Watermark rotation only on center position
 
 ## Exact Next Action
 
-1. Add tool config + pages for extract/delete/reorder/watermark/page-numbers/metadata PDF tools.  
-2. Add synthetic PDF fixtures under `tests/fixtures/` + Playwright merge smoke.  
-3. Step 7 Office WASM research spike (no production routes).
+Office/WASM feasibility spike (research only; no production Office routes).
 
 ## Last Updated
 
-2026-09-27 — Development tooling + agent efficiency checkpoint
+2026-09-27 — PDF tools milestone

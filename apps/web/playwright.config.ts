@@ -15,5 +15,6 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     cwd: __dirname,
   },
+  globalSetup: "./playwright.global-setup.ts",
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

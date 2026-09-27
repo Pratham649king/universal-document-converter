@@ -6,8 +6,16 @@ import type { ConversionToolId } from "@udc/conversion-core";
 import { inspectFile } from "@udc/file-inspector";
 import { Download, Loader2, Shield, Upload, X } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
+import { buildPdfConversionOptions } from "@/lib/build-pdf-options";
 import { convertForTool } from "@/lib/converter";
 import { cn } from "@/lib/cn";
+import {
+  defaultPdfFormState,
+  PdfToolFields,
+  toolNeedsPdfFields,
+  validatePdfForm,
+  type PdfToolFormState,
+} from "@/components/converter/pdf-tool-fields";
 
 type Phase = "idle" | "ready" | "converting" | "done" | "error";
 
@@ -25,6 +33,9 @@ export function ConverterTool({ tool }: ConverterToolProps) {
   >([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const [pdfForm, setPdfForm] = useState<PdfToolFormState>(defaultPdfFormState);
+  const [pdfFieldError, setPdfFieldError] = useState<string | null>(null);
+  const [pageCountHint, setPageCountHint] = useState<number | null>(null);
 
   const onPick = useCallback(
     async (list: FileList | null) => {
@@ -36,6 +47,9 @@ export function ConverterTool({ tool }: ConverterToolProps) {
         return [];
       });
       setFiles(picked);
+      setPdfForm(defaultPdfFormState);
+      setPdfFieldError(null);
+      setPageCountHint(null);
       setPhase("ready");
     },
     [],
@@ -70,9 +84,19 @@ export function ConverterTool({ tool }: ConverterToolProps) {
       }
     }
 
+    if (toolNeedsPdfFields(tool)) {
+      const validation = validatePdfForm(tool.id, pdfForm, pageCountHint);
+      if (validation) {
+        setPhase("error");
+        setError(validation);
+        return;
+      }
+    }
+
     const options: Record<string, unknown> = {
       signal: controller.signal,
       onProgress: (p: { percent: number }) => setProgress(p.percent),
+      ...buildPdfConversionOptions(tool.id, pdfForm),
     };
     if (tool.id === "rotate-pdf") {
       options.rotationDegrees = 90;
@@ -117,7 +141,7 @@ export function ConverterTool({ tool }: ConverterToolProps) {
     setDownloads(links);
     setPhase("done");
     setProgress(100);
-  }, [files, tool]);
+  }, [files, tool, pdfForm, pageCountHint]);
 
   const dropHandlers = useMemo(
     () => ({
@@ -170,6 +194,18 @@ export function ConverterTool({ tool }: ConverterToolProps) {
         )}
       </div>
 
+      {files.length > 0 && toolNeedsPdfFields(tool) && (
+        <PdfToolFields
+          tool={tool}
+          file={files[0] ?? null}
+          form={pdfForm}
+          onChange={setPdfForm}
+          validationError={pdfFieldError}
+          onValidationError={setPdfFieldError}
+          onPageCount={setPageCountHint}
+        />
+      )}
+
       {files.length > 0 && (
         <ul className="rounded-xl border border-stone-200 bg-white divide-y divide-stone-100">
           {files.map((f) => (
@@ -199,7 +235,15 @@ export function ConverterTool({ tool }: ConverterToolProps) {
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          disabled={phase === "converting" || !files.length}
+          disabled={
+            phase === "converting" ||
+            !files.length ||
+            (toolNeedsPdfFields(tool) && !!pdfFieldError) ||
+            (["extract-pdf-pages", "delete-pdf-pages", "reorder-pdf"].includes(
+              tool.id,
+            ) &&
+              pageCountHint === null)
+          }
           onClick={convert}
           className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-sm font-medium text-white disabled:opacity-40 hover:bg-stone-800"
         >
