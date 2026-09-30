@@ -15,7 +15,7 @@ Use after **you approve** deploy. Do not treat unchecked items as production-rea
 
 - [ ] GitHub repo connected to Vercel project
 - [ ] Root Directory: `apps/web`
-- [ ] Node.js 20.x
+- [ ] Node.js 22.13+ (GitHub CI and local dev; pnpm 11 requirement)
 - [ ] Env vars from `apps/web/.env.production.example` set in Vercel (no secrets in git)
 - [ ] Preview deploy succeeds; production deploy **held until approval**
 

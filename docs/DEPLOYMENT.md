@@ -13,7 +13,7 @@
 - **Root Directory:** `apps/web`
 - **Install:** `cd ../.. && pnpm install --frozen-lockfile` (see `apps/web/vercel.json`)
 - **Build:** `cd ../.. && pnpm --filter @udc/web build`
-- **Node:** 20.x
+- **Node:** 22.13+ (matches `engines` and pnpm 11.2.2)
 
 Rationale: standard Next 15 deployment, no Office WASM requirement, security headers unchanged, Supabase client-only + small API routes, generous free tier for a client-heavy converter site.
 
