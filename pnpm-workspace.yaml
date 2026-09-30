@@ -2,11 +2,13 @@ packages:
   - "apps/*"
   - "packages/*"
 
+# Allowlisted native/postinstall scripts only (exact versions from lockfile).
 onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
+  - esbuild@0.28.2
+  - sharp@0.33.5
+  - unrs-resolver@1.12.2
+
 allowBuilds:
-  esbuild: set this to true or false
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
