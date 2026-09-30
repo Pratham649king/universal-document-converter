@@ -4,14 +4,14 @@
 
 | Layer | Tool | Scope |
 |-------|------|-------|
-| Typecheck | `tsc` / `pnpm typecheck` | All packages |
+| Typecheck | `tsc` / `pnpm typecheck` | All packages; **`pnpm typecheck` runs `pnpm -r --filter './packages/*' run build` first** so workspace `dist/` types exist on clean CI |
 | Lint | ESLint | apps + packages |
 | Unit | Vitest | engines, inspector, router |
 | E2E | Playwright | critical user paths per SUPPORTED tool; Step 10: axe, responsive, hardening smoke, privacy network |
 | CI | GitHub Actions `.github/workflows/ci.yml` | verify + Playwright on PR/push |
 | SEO unit | Vitest (`apps/web`) | sitemap, robots, metadata, JSON-LD, SUPPORTED inventory |
 | Security unit | Vitest (`apps/web`, `file-inspector`) | JSON-LD escape, client env grep, file spoofing |
-| Deployment readiness | Vitest (`apps/web`) | 24 supported routes, sitemap exclusions |
+| Deployment readiness | Vitest (`apps/web`) | 24 supported routes, sitemap exclusions, workspace typecheck prep |
 
 ## Fixtures (`tests/fixtures/`)
 
@@ -69,9 +69,9 @@ Tool moves to SUPPORTED only when:
 
 ```yaml
 pnpm install --frozen-lockfile
-pnpm typecheck
+pnpm typecheck   # builds packages/* in dependency order, then tsc --noEmit everywhere
 pnpm lint
 pnpm test
-pnpm build
-pnpm test:e2e (requires `pnpm exec playwright install chromium` once per machine)
+pnpm --filter @udc/web build   # verify job; builds @udc/* libs before next build
+pnpm test:e2e    # e2e job: fresh install only; @udc/web build script covers lib dist/
 ```

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "pnpm --filter @udc/web dev",
     "build": "pnpm -r run build",
-    "typecheck": "pnpm --filter @udc/account-core run build && pnpm -r run typecheck",
+    "typecheck": "pnpm -r --filter \"./packages/*\" run build && pnpm -r run typecheck",
     "lint": "eslint \"packages/**/src/**/*.ts\" && pnpm --filter @udc/web lint",
     "test": "pnpm -r run test",
     "test:rls-live": "pnpm --filter @udc/account-core test -- rls-integration",

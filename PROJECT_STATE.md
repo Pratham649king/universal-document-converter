@@ -18,6 +18,7 @@ Overall Status: Steps 1–10 complete; Supabase/account + RLS verified
 - Order: `checkout` → `setup-node@22.13` → `pnpm/action-setup@11.2.2` (`run_install: false`) → `pnpm install --frozen-lockfile`
 - Root `package.json` `engines.node`: `>=22.13`
 - **pnpm build policy:** `pnpm-workspace.yaml` — `onlyBuiltDependencies` pins `esbuild@0.28.2`, `sharp@0.33.5`, `unrs-resolver@1.12.2`; `allowBuilds` sets each to `true` (fixes `ERR_PNPM_IGNORED_BUILDS` from placeholder values)
+- **Typecheck on clean CI:** root `typecheck` runs `pnpm -r --filter './packages/*' run build` (topological) before `pnpm -r run typecheck` — fixes missing `@udc/file-inspector` `dist/` types
 
 ## Supabase (live)
 
@@ -35,4 +36,4 @@ Do **not** deploy publicly until you approve.
 
 ## Last Updated
 
-2026-09-30 — pnpm allowBuilds fix for CI frozen install
+2026-09-30 — workspace package build before typecheck (CI)
