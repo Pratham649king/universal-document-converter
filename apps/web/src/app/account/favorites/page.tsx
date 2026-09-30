@@ -41,7 +41,7 @@ export default function FavoritesPage() {
       <BackendNotice />
       {status === "guest" && (
         <p className="mt-4 text-sm">
-          <Link href="/account/sign-in" className="text-teal-800 hover:underline">
+          <Link href="/account/sign-in" className="link-inline">
             Sign in
           </Link>{" "}
           to save favorite tools.
@@ -55,7 +55,7 @@ export default function FavoritesPage() {
                 <li key={t.id}>
                   <Link
                     href={t.path}
-                    className="text-teal-800 hover:underline font-medium"
+                    className="link-inline font-medium"
                   >
                     {t.title}
                   </Link>

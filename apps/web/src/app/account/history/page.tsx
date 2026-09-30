@@ -80,7 +80,7 @@ export default function HistoryPage() {
       </p>
       {status === "guest" && (
         <p className="mt-4 text-sm">
-          <Link href="/account/sign-in" className="text-teal-800 hover:underline">
+          <Link href="/account/sign-in" className="link-inline">
             Sign in
           </Link>{" "}
           to see your history.

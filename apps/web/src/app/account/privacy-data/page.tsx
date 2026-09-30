@@ -92,7 +92,7 @@ export default function PrivacyDataPage() {
       <p className="mt-4 text-sm text-stone-600">
         We do not store your documents. Tools below affect account metadata only.
         See the{" "}
-        <Link href="/privacy" className="text-teal-800 hover:underline">
+        <Link href="/privacy" className="link-inline">
           privacy page
         </Link>.
       </p>

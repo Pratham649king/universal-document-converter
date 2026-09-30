@@ -30,3 +30,10 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  /* WCAG: distinguish links inside paragraphs (axe link-in-text-block) */
+  .link-inline {
+    @apply text-teal-800 underline decoration-teal-800/70 underline-offset-2 hover:text-teal-900 hover:decoration-teal-900;
+  }
+}

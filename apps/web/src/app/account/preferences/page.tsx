@@ -81,7 +81,7 @@ export default function PreferencesPage() {
       </p>
       {status === "guest" && (
         <p className="mt-2 text-sm">
-          <Link href="/account/sign-in" className="text-teal-800 hover:underline">
+          <Link href="/account/sign-in" className="link-inline">
             Sign in
           </Link>{" "}
           to sync preferences across devices.

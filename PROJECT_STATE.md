@@ -20,6 +20,7 @@ Overall Status: Steps 1–10 complete; Supabase/account + RLS verified
 - **pnpm build policy:** `pnpm-workspace.yaml` — `onlyBuiltDependencies` pins `esbuild@0.28.2`, `sharp@0.33.5`, `unrs-resolver@1.12.2`; `allowBuilds` sets each to `true` (fixes `ERR_PNPM_IGNORED_BUILDS` from placeholder values)
 - **Typecheck on clean CI:** root **`build:packages`** then recursive typecheck — fixes missing `@udc/*` `dist/` types
 - **E2E on clean CI:** root **`prepare:e2e`** (`build:packages`) before Playwright/`next dev`; e2e job clears `NEXT_PUBLIC_SUPABASE_*` (no production creds)
+- **A11y:** account inline links use **`link-inline`** (default underline) for axe `link-in-text-block` on sign-in guest path
 
 ## Supabase (live)
 
@@ -37,4 +38,4 @@ Do **not** deploy publicly until you approve.
 
 ## Last Updated
 
-2026-09-30 — E2E workspace build:packages before next dev (CI)
+2026-09-30 — account link-inline a11y (axe link-in-text-block)

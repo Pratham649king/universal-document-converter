@@ -49,7 +49,7 @@ export default function SignInPage() {
       </p>
       {!configured ? (
         <p className="mt-6 text-sm text-stone-700">
-          <Link href="/merge-pdf" className="text-teal-800 hover:underline">
+          <Link href="/merge-pdf" className="link-inline">
             Continue as guest
           </Link>{" "}
           and use any tool without signing in.
