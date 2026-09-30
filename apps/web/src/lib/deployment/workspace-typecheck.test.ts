@@ -13,16 +13,32 @@ const repoRoot = join(
 );
 const packagesDir = join(repoRoot, "packages");
 
-describe("workspace typecheck preparation", () => {
+describe("workspace package build preparation", () => {
   it("root typecheck builds all library packages before recursive typecheck", () => {
     const rootPkg = JSON.parse(
       readFileSync(join(repoRoot, "package.json"), "utf8"),
-    ) as { scripts: { typecheck: string } };
+    ) as { scripts: Record<string, string> };
+    expect(rootPkg.scripts["build:packages"]).toContain("./packages/*");
     const script = rootPkg.scripts.typecheck;
-    expect(script).toContain('./packages/*');
-    expect(script).toContain("run build");
+    expect(script).toContain("build:packages");
     expect(script).toContain("run typecheck");
     expect(script).not.toMatch(/@udc\/account-core run build/);
+  });
+
+  it("root test:e2e prepares workspace packages before Playwright", () => {
+    const rootPkg = JSON.parse(
+      readFileSync(join(repoRoot, "package.json"), "utf8"),
+    ) as { scripts: Record<string, string> };
+    expect(rootPkg.scripts["prepare:e2e"]).toContain("build:packages");
+    expect(rootPkg.scripts["test:e2e"]).toContain("prepare:e2e");
+  });
+
+  it("web production build reuses root build:packages", () => {
+    const webPkg = JSON.parse(
+      readFileSync(join(repoRoot, "apps", "web", "package.json"), "utf8"),
+    ) as { scripts: { build: string } };
+    expect(webPkg.scripts.build).toContain("build:packages");
+    expect(webPkg.scripts.build).not.toMatch(/@udc\/file-inspector/);
   });
 
   it("every package with dist exports defines a build script", () => {
