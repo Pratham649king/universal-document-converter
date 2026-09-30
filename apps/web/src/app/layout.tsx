@@ -29,6 +29,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Universal Document Converter",
   },
+  twitter: {
+    card: "summary",
+    title: "Universal Document Converter — Free, Private, Local-First",
+    description:
+      "Convert PDFs and images for free in your browser. No forced signup, no artificial daily limits for local tools, no watermarks.",
+  },
 };
 
 export default function RootLayout({

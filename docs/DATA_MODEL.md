@@ -21,9 +21,17 @@ Forbidden in application code (enforced in `@udc/account-core`): filenames, path
 
 All tables: users may read/write only rows where `auth.uid() = user_id`. Inserts must set `user_id` from the session — never from client-supplied arbitrary UUIDs without JWT validation (Supabase client enforces JWT).
 
+## Table privileges
+
+PostgREST requires `GRANT` to the `authenticated` role in addition to RLS.
+Migration `20250927140000_grant_account_table_privileges.sql` grants
+`SELECT/INSERT/UPDATE/DELETE` on account tables to `authenticated` only (not `anon`).
+
 ## Deletion
 
-Client can delete rows in `public` tables for the signed-in user. Removing `auth.users` requires a **server** Edge Function with `SUPABASE_SERVICE_ROLE_KEY` (never in the browser).
+- **Clear history:** client `DELETE` on `conversion_events` where `user_id` = session (RLS).
+- **Stored account data:** `delete_own_account_data()` RPC (single transaction, `auth.uid()` only) — migration `20250927150000`.
+- **Full account:** `delete-account` Edge Function; `auth.admin.deleteUser(jwt user id)`; public rows cascade from `auth.users`.
 
 ## Export
 

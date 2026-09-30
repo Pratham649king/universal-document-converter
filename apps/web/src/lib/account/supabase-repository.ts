@@ -75,9 +75,27 @@ export class SupabaseAccountRepository implements AccountRepository {
     await this.client.auth.signOut();
   }
 
+  /** Create an empty profile row when the user exists in auth but has no profile yet. */
+  private async ensureProfileRow(userId: string): Promise<{ error?: string }> {
+    const { data, error: readError } = await this.client
+      .from("profiles")
+      .select("user_id")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (readError) return { error: readError.message };
+    if (data) return {};
+    const { error: insertError } = await this.client.from("profiles").insert({
+      user_id: userId,
+      preferred_language: "en",
+    });
+    return insertError ? { error: insertError.message } : {};
+  }
+
   async getProfile(): Promise<UserProfile | null> {
     const userId = await this.getSessionUserId();
     if (!userId) return null;
+    const ensured = await this.ensureProfileRow(userId);
+    if (ensured.error) return null;
     const { data, error } = await this.client
       .from("profiles")
       .select("*")
@@ -93,6 +111,8 @@ export class SupabaseAccountRepository implements AccountRepository {
   }): Promise<{ error?: string }> {
     const userId = await this.getSessionUserId();
     if (!userId) return { error: "Not signed in." };
+    const ensured = await this.ensureProfileRow(userId);
+    if (ensured.error) return ensured;
     const { error } = await this.client.from("profiles").upsert({
       user_id: userId,
       display_name: input.displayName ?? null,
@@ -223,13 +243,46 @@ export class SupabaseAccountRepository implements AccountRepository {
     return error ? { error: error.message } : {};
   }
 
-  async deleteAccountData(): Promise<{ error?: string }> {
+  async deleteStoredAccountData(): Promise<{ error?: string }> {
     const userId = await this.getSessionUserId();
     if (!userId) return { error: "Not signed in." };
-    await this.client.from("conversion_events").delete().eq("user_id", userId);
-    await this.client.from("favorite_tools").delete().eq("user_id", userId);
-    await this.client.from("user_preferences").delete().eq("user_id", userId);
-    await this.client.from("profiles").delete().eq("user_id", userId);
+    const { error } = await this.client.rpc("delete_own_account_data");
+    if (error) {
+      return { error: error.message };
+    }
+    await this.signOut();
+    return {};
+  }
+
+  async deleteEntireAccount(): Promise<{ error?: string }> {
+    const {
+      data: { session },
+    } = await this.client.auth.getSession();
+    if (!session?.access_token) {
+      return { error: "Not signed in." };
+    }
+    const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!baseUrl || !anonKey) {
+      return { error: "Account services are not configured." };
+    }
+    const res = await fetch(`${baseUrl}/functions/v1/delete-account`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        apikey: anonKey,
+      },
+    });
+    if (!res.ok) {
+      let message = "Account deletion failed.";
+      try {
+        const body = (await res.json()) as { error?: string };
+        if (body.error) message = body.error;
+      } catch {
+        /* minimal response */
+      }
+      return { error: message };
+    }
     await this.signOut();
     return {};
   }

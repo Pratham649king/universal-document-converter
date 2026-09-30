@@ -12,7 +12,7 @@ export function SiteHeader() {
           </span>
           <span className="text-base sm:text-lg">Universal Document Converter</span>
         </Link>
-        <nav className="flex items-center gap-4 sm:gap-6 text-sm text-stone-600">
+        <nav className="flex items-center gap-4 sm:gap-6 text-sm text-stone-600" aria-label="Primary">
           <Link href="/merge-pdf" className="hidden sm:inline hover:text-teal-800 transition-colors">
             Merge PDF
           </Link>

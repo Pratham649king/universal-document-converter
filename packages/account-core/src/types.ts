@@ -39,6 +39,7 @@ export interface ConversionEventRecord {
 }
 
 export interface UserDataExport {
+  schemaVersion: number;
   exportedAt: string;
   profile: UserProfile | null;
   preferences: UserPreferences | null;

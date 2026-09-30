@@ -25,7 +25,7 @@ export function SiteFooter() {
             Privacy
           </Link>
         </p>
-        <p className="mt-4 text-xs text-stone-500">
+        <p className="mt-4 text-xs text-stone-600">
           © {new Date().getFullYear()} Universal Document Converter
         </p>
       </div>

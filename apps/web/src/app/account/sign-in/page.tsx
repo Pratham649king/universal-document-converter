@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAuthError } from "@udc/analytics";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,10 @@ export default function SignInPage() {
         : await repo.signUpWithPassword(email, password);
     if (result.error) {
       setError(result.error);
+      trackAuthError({
+        code: mode === "sign-in" ? "sign_in_failed" : "sign_up_failed",
+        mode,
+      });
       return;
     }
     await refreshSession();

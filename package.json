@@ -8,6 +8,8 @@
     "typecheck": "pnpm --filter @udc/account-core run build && pnpm -r run typecheck",
     "lint": "eslint \"packages/**/src/**/*.ts\" && pnpm --filter @udc/web lint",
     "test": "pnpm -r run test",
+    "test:rls-live": "pnpm --filter @udc/account-core test -- rls-integration",
+    "test:rls-live:auto": "pnpm --filter @udc/account-core run test:rls-live:auto",
     "test:e2e": "pnpm --filter @udc/web test:e2e",
     "deps:arch": "depcruise packages apps/web/src --config .dependency-cruiser.cjs",
     "deps:circular": "madge --circular --extensions ts,tsx packages apps/web/src",

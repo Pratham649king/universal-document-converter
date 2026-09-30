@@ -1,10 +1,23 @@
+import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy",
   description:
     "How Universal Document Converter handles files, optional accounts, and analytics.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy — Universal Document Converter",
+    description:
+      "How we handle local conversions, optional accounts, and analytics.",
+    url: "/privacy",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy — Universal Document Converter",
+    description: "Plain-language privacy summary for local conversion tools.",
+  },
 };
 
 export default function PrivacyPage() {
@@ -15,7 +28,7 @@ export default function PrivacyPage() {
         <h1 className="font-serif text-3xl font-semibold text-stone-900 not-prose">
           Privacy
         </h1>
-        <p className="text-sm text-stone-500 not-prose">
+        <p className="text-sm text-stone-600 not-prose">
           Plain-language summary. Final legal review may be required before launch.
         </p>
 

@@ -44,6 +44,9 @@ await writeFile(join(publicDir, "multi-page.pdf"), multi);
 
 const e2eDir = join(root, "tests", "e2e", "fixtures");
 await mkdir(e2eDir, { recursive: true });
+const onePage = await readFile(join(outDir, "one-page.pdf"));
+await writeFile(join(e2eDir, "one-page.pdf"), onePage);
 await writeFile(join(e2eDir, "multi-page.pdf"), multi);
+await writeFile(join(e2eDir, "malformed.pdf"), await readFile(join(outDir, "malformed.pdf")));
 
 console.log("Wrote synthetic PDF fixtures to", outDir);

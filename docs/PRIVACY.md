@@ -1,52 +1,62 @@
 # Privacy
 
-## Product promise
+## Local / browser conversions
 
-When a tool is marked **local processing**, the file content is not uploaded to our servers as part of that conversion.
+When a tool states **processed on your device**, file bytes are not uploaded for that conversion. Guest use does not require an account.
 
-## Guest mode (default)
+Step 10 verification: Playwright checks that merge-PDF conversion does not POST `%PDF` document bodies; analytics remain off unless explicitly enabled.
 
-- All **SUPPORTED** conversion tools work without an account.
-- No server-side guest profile.
-- Optional non-sensitive image defaults may live in **localStorage** on the device (no filenames or file bytes).
+## File validation (browser)
 
-## Optional accounts
+Before conversion, files are inspected locally (`@udc/file-inspector`): size cap (200 MB default), magic-byte format detection, and rejection of extension/MIME mismatches that indicate spoofing.
 
-Stored with user consent when Supabase is configured:
+## What Supabase stores (optional accounts)
 
-| Stored | Not stored |
-|--------|------------|
-| Email (auth provider) | Converted files |
-| Optional display name | Original filenames |
-| Language preference | Document text / extracted content |
-| Image tool defaults | Passwords |
-| Favorite tool ids | Document metadata from files (title, author) |
-| Conversion metadata (formats, buckets, timing, success) | Marketing list (unless separately opted in) |
+| Data | Purpose |
+|------|-----------|
+| Email (auth) | Sign-in |
+| Profile | Optional display name, language preference |
+| Preferences | Image tool defaults |
+| Favorites | Tool IDs you starred |
+| Conversion history | Metadata only: tool id, format categories, size bucket, optional page bucket, duration, success, engine |
 
-Conversion history shows labels like “PDF to PNG · Completed · Today” — never `passport.pdf`.
+## What we never store in Supabase
 
-## Local processing flow
+- Converted files or raw bytes
+- Original filenames
+- Extracted document text
+- Passwords (from documents or otherwise)
+- Document titles/authors from your files
+- Access or refresh tokens in export files
 
-```
-User file → Browser memory → Conversion engine → Download blob
-```
+## Conversion metadata
 
-## Server processing (future)
+History rows look like “Merge PDF · Completed · Today” — not `report.pdf`. The app blocks forbidden fields before insert (`@udc/account-core`).
 
-Explicit disclosure before upload, short retention, no training on user documents.
+## Export my data
 
-## Analytics
+Signed-in users can download JSON (schema version + timestamp) containing profile, preferences, favorites, and history metadata. Generated in the browser from data the user is allowed to read via RLS. Filename format: `udc-account-export-YYYY-MM-DD.json` (no document names).
 
-Off by default (`NEXT_PUBLIC_ANALYTICS_ENABLED`). No filenames, content, or fingerprinting. See `packages/analytics`.
+## Clear history
 
-## Cookies / auth
+Deletes **only** `conversion_events` for the signed-in user (`user_id` from session). Requires confirmation. Does not delete profile or auth.
 
-Supabase Auth may set session cookies when accounts are enabled. Essential only in V1.
+## Delete stored account data
 
-## Export & deletion
+Removes profile, preferences, favorites, and history for the signed-in user in one database transaction (`delete_own_account_data()` RPC using `auth.uid()`). Does **not** delete the auth user; you can sign in again.
 
-Signed-in users can download JSON of stored account metadata and clear history or delete `public` table rows. Full auth user deletion needs production server verification — see `docs/DEPLOYMENT.md`.
+## Delete entire account
+
+Requires the **delete-account** Edge Function (server-side). Identity comes from the verified JWT only; service role never ships to the browser. Deletes `auth.users`; public rows cascade via foreign keys.
+
+## Retention
+
+Data remains until you delete it or delete your account. No automatic marketing list from signup.
+
+## Guests
+
+No server-side profile. Optional non-sensitive image prefs may live in browser `localStorage` only.
 
 ## Legal
 
-Public copy: `/privacy`. Operator detail in this file; final legal review before launch.
+Public summary: `/privacy`. Final legal review may be required before launch marketing claims.

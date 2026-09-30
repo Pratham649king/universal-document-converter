@@ -39,6 +39,9 @@ export interface AccountRepository {
   listConversionHistory(limit?: number): Promise<ConversionEventRecord[]>;
   recordConversionEvent(input: SafeConversionEventInput): Promise<void>;
   clearConversionHistory(): Promise<{ error?: string }>;
-  deleteAccountData(): Promise<{ error?: string }>;
+  /** Removes public account rows only; auth user remains. */
+  deleteStoredAccountData(): Promise<{ error?: string }>;
+  /** Removes auth user via Edge Function (server-side service role). */
+  deleteEntireAccount(): Promise<{ error?: string }>;
   exportUserData(): Promise<UserDataExport>;
 }

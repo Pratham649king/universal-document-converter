@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   formatHistoryRow,
@@ -30,17 +30,45 @@ function formatWhen(iso: string): string {
 export default function HistoryPage() {
   const { repo, status } = useAccount();
   const [rows, setRows] = useState<HistoryRowView[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
-  useEffect(() => {
+  const loadHistory = useCallback(async () => {
     if (status !== "signed-in") return;
-    repo.listConversionHistory().then((events) => {
-      setRows(events.map((e) => formatHistoryRow(e, resolveToolLabel)));
-    });
+    setLoading(true);
+    setError(null);
+    const events = await repo.listConversionHistory();
+    setRows(events.map((e) => formatHistoryRow(e, resolveToolLabel)));
+    setLoading(false);
   }, [repo, status]);
 
+  useEffect(() => {
+    loadHistory();
+  }, [loadHistory]);
+
   async function clearHistory() {
+    if (clearing) return;
+    if (rows.length === 0) {
+      setSuccess("No history to clear.");
+      return;
+    }
+    const ok = window.confirm(
+      "Clear all conversion history for your account?\n\nThis only removes metadata (tool types, format buckets, timing). It does not affect your files.",
+    );
+    if (!ok) return;
+    setClearing(true);
+    setError(null);
+    setSuccess(null);
     const result = await repo.clearConversionHistory();
-    if (!result.error) setRows([]);
+    if (result.error) {
+      setError(result.error);
+    } else {
+      setRows([]);
+      setSuccess("History cleared.");
+    }
+    setClearing(false);
   }
 
   return (
@@ -60,9 +88,13 @@ export default function HistoryPage() {
       )}
       {status === "signed-in" && (
         <>
-          {rows.length === 0 ? (
+          {loading && (
+            <p className="mt-6 text-sm text-stone-500">Loading…</p>
+          )}
+          {!loading && rows.length === 0 && (
             <p className="mt-6 text-sm text-stone-600">No history yet.</p>
-          ) : (
+          )}
+          {!loading && rows.length > 0 && (
             <ul className="mt-6 divide-y divide-stone-200 border border-stone-200 rounded-xl bg-white">
               {rows.map((row) => (
                 <li key={row.id} className="px-4 py-3 text-sm">
@@ -77,10 +109,17 @@ export default function HistoryPage() {
           <button
             type="button"
             onClick={clearHistory}
-            className="mt-6 rounded-full border border-stone-300 px-5 py-2.5 text-sm min-h-[44px]"
+            disabled={clearing}
+            className="mt-6 rounded-full border border-stone-300 px-5 py-2.5 text-sm min-h-[44px] disabled:opacity-40"
           >
-            Clear history
+            {clearing ? "Clearing…" : "Clear history"}
           </button>
+          {success && (
+            <p className="mt-3 text-sm text-teal-800" role="status">{success}</p>
+          )}
+          {error && (
+            <p className="mt-3 text-sm text-red-700" role="alert">{error}</p>
+          )}
         </>
       )}
     </AccountShell>

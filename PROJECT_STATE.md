@@ -1,30 +1,31 @@
-# PROJECT STATUS
+﻿# PROJECT STATUS
 
-Current Step: Optional accounts foundation complete  
-Overall Status: Guest-first conversions + Supabase-ready account layer (unconfigured = guest)
+Current Step: **Step 11 â€” Production deployment preparation** â€” complete at **approval gate** (not deployed)
+Overall Status: Steps 1â€“10 complete; Supabase/account + RLS verified
 
-## Completed
+## Verified (Step 11 â€” local)
 
-- Root `pnpm lint`: shared ESLint for `packages/*/src` + `next lint` for web
-- `@udc/account-core`: validation, safe conversion metadata, export helpers
-- Supabase migrations + RLS (`supabase/migrations/`)
-- Account UI: sign-in, profile, favorites, history, preferences, privacy/data
-- Public `/privacy` page; `apps/web/.env.example`
-- Guest conversions unchanged; optional post-conversion account CTA (non-blocking)
+- Hosting documented (Vercel primary); `apps/web/vercel.json`
+- Production env template: `apps/web/.env.production.example`
+- Observability: `/api/health`, `/api/telemetry`, client Web Vitals + error boundary
+- GitHub Actions CI (verify + E2E)
+- Launch checklist: `docs/PRODUCTION_LAUNCH_CHECKLIST.md`
+- Local gates PASS (typecheck, lint, test, deps, build, E2E 57/57)
 
-## Not started
+## Supabase (live)
 
-- Real Supabase project / production auth user deletion Edge Function
-- Deployment
+- Account system operational; RLS 18/18; delete-account Edge Function deployed
+- **`APP_ORIGIN`** + **`NEXT_PUBLIC_SITE_URL`** â€” set at deploy approval (not committed)
 
-## Gate
+## Next â€” **requires your approval**
 
-Re-run verification after changes
+1. Connect repo to Vercel (or chosen host), set production env vars
+2. Preview deploy â†’ production smoke checklist
+3. DNS / domain when ready
+4. `supabase secrets set APP_ORIGIN=<production URL>`
 
-## Exact Next Action
-
-Create Supabase project + apply migrations when ready for live account QA (manual).
+Do **not** deploy publicly until you approve.
 
 ## Last Updated
 
-2026-09-27 — Optional accounts + lint gate
+2026-09-30 â€” Step 11 deployment prep + observability + CI

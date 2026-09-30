@@ -63,7 +63,11 @@ export class NoopAccountRepository implements AccountRepository {
     return { error: "Account services are not configured." };
   }
 
-  async deleteAccountData(): Promise<{ error?: string }> {
+  async deleteStoredAccountData(): Promise<{ error?: string }> {
+    return { error: "Account services are not configured." };
+  }
+
+  async deleteEntireAccount(): Promise<{ error?: string }> {
     return { error: "Account services are not configured." };
   }
 

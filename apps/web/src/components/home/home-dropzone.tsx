@@ -41,6 +41,8 @@ export function HomeDropzone() {
       </p>
       <div
         className="mt-4 rounded-xl border-2 border-dashed border-stone-300 p-6 text-center hover:border-teal-600/40 transition-colors"
+        role="region"
+        aria-label="Drop a file to detect matching tools"
         onDragOver={(e) => {
           e.preventDefault();
           e.dataTransfer.dropEffect = "copy";
@@ -52,14 +54,17 @@ export function HomeDropzone() {
       >
         <input
           ref={inputRef}
+          id="home-file-input"
           type="file"
           className="sr-only"
+          aria-label="Choose a file to suggest conversion tools"
           onChange={(e) => onFiles(e.target.files)}
         />
         <Upload className="mx-auto h-8 w-8 text-teal-700" aria-hidden />
         <button
           type="button"
-          className="mt-3 rounded-full bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800 min-h-[44px]"
+          className="mt-3 rounded-full bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+          aria-controls="home-file-input"
           onClick={() => inputRef.current?.click()}
         >
           Choose a file

@@ -7,8 +7,11 @@
 | Typecheck | `tsc` / `pnpm typecheck` | All packages |
 | Lint | ESLint | apps + packages |
 | Unit | Vitest | engines, inspector, router |
-| E2E | Playwright | critical user paths per SUPPORTED tool |
-| Build | `next build` | apps/web |
+| E2E | Playwright | critical user paths per SUPPORTED tool; Step 10: axe, responsive, hardening smoke, privacy network |
+| CI | GitHub Actions `.github/workflows/ci.yml` | verify + Playwright on PR/push |
+| SEO unit | Vitest (`apps/web`) | sitemap, robots, metadata, JSON-LD, SUPPORTED inventory |
+| Security unit | Vitest (`apps/web`, `file-inspector`) | JSON-LD escape, client env grep, file spoofing |
+| Deployment readiness | Vitest (`apps/web`) | 24 supported routes, sitemap exclusions |
 
 ## Fixtures (`tests/fixtures/`)
 
@@ -30,7 +33,7 @@ Synthetic only — never real personal documents.
 - `pdf-engine`: merge 2 PDFs; split; rotate 90°
 - `image-engine`: png→jpg roundtrip size > 0
 - `text-engine`: txt→pdf byte length > 0
-- `account-core`: conversion payload forbidden keys; preference validation; display name sanitization
+- `account-core`: conversion payload forbidden keys; preference validation; display name sanitization; static Supabase migration/repository audits; optional live RLS — automated (`pnpm test:rls-live:auto` + `.env.rls-admin-test.local`) or manual (`pnpm test:rls-live` + `.env.rls-test.local`)
 
 ## E2E critical paths
 
@@ -42,12 +45,15 @@ Synthetic only — never real personal documents.
 
 ## Accessibility checks
 
-- axe in Playwright on homepage + one tool page (Step 10)
-- Keyboard: reach convert button, focus visible
+- axe in Playwright on homepage, merge-pdf, compress-image, privacy, sign-in (`tests/e2e/accessibility.spec.ts`)
+- Responsive overflow checks 320–1440px (`tests/e2e/responsive.spec.ts`)
+- Keyboard: reach convert/choose controls on tool page (E2E)
 
 ## Privacy verification
 
 - Network idle during local conversion: no POST of file body (Playwright `route` or HAR assertion)
+- `tests/e2e/privacy-network.spec.ts`: no large `%PDF` POST bodies during merge; guest tools usable
+- File inspector rejects MIME/extension spoofing (unit)
 
 ## Promotion gate
 
@@ -57,6 +63,7 @@ Tool moves to SUPPORTED only when:
 - [ ] E2E happy path pass
 - [ ] Limitations documented on page
 - [ ] SEO metadata present
+- [ ] SEO unit tests pass (`pnpm --filter @udc/web test`)
 
 ## CI (target)
 
@@ -66,5 +73,5 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm build
-pnpm test:e2e (optional on PR; required on main)
+pnpm test:e2e (requires `pnpm exec playwright install chromium` once per machine)
 ```

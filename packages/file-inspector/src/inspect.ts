@@ -79,7 +79,36 @@ export async function inspectFile(
     fromExt !== fromMagic &&
     fromMagic !== "text"
   ) {
-    warnings.push("File extension does not match file content.");
+    return {
+      ok: false,
+      detectedFormat: fromMagic,
+      mimeType: file.type || null,
+      extension: ext,
+      sizeBytes: file.size,
+      sizeBucket: bucketSize(file.size),
+      warnings,
+      errorCode: "mime_extension_mismatch",
+      errorMessage:
+        "File extension does not match file content. Rename the file or pick a matching format.",
+    };
+  }
+
+  if (fromMagic !== "unknown" && fromMime) {
+    const mimeFormat = mimeToFormat(file.type);
+    if (mimeFormat && mimeFormat !== fromMagic && fromMagic !== "text") {
+      return {
+        ok: false,
+        detectedFormat: fromMagic,
+        mimeType: file.type || null,
+        extension: ext,
+        sizeBytes: file.size,
+        sizeBucket: bucketSize(file.size),
+        warnings,
+        errorCode: "mime_extension_mismatch",
+        errorMessage:
+          "File content does not match its declared type (possible spoofing).",
+      };
+    }
   }
 
   if (detectedFormat === "unknown") {

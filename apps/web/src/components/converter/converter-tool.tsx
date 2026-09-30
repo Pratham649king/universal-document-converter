@@ -244,6 +244,8 @@ export function ConverterTool({ tool }: ConverterToolProps) {
     <div className="space-y-6">
       <div
         {...dropHandlers}
+        role="region"
+        aria-label={`File drop area for ${tool.title}`}
         className={cn(
           "relative rounded-2xl border-2 border-dashed border-stone-300 bg-white p-6 sm:p-8 text-center transition-colors",
           "hover:border-teal-600/50 focus-within:ring-2 focus-within:ring-teal-600/30",
@@ -251,20 +253,23 @@ export function ConverterTool({ tool }: ConverterToolProps) {
       >
         <input
           ref={inputRef}
+          id={`file-input-${tool.id}`}
           type="file"
           className="sr-only"
           accept={tool.accept}
           multiple={tool.multiple}
+          aria-label={`Choose ${tool.multiple ? "files" : "file"} for ${tool.title}`}
           onChange={(e) => onPick(e.target.files)}
         />
         <Upload className="mx-auto h-10 w-10 text-teal-700" aria-hidden />
         <p className="mt-3 text-lg font-medium text-stone-900">
           Drop {tool.multiple ? "files" : "a file"} here
         </p>
-        <p className="mt-1 text-sm text-stone-500">or</p>
+        <p className="mt-1 text-sm text-stone-600">or</p>
         <button
           type="button"
-          className="mt-3 rounded-full bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800 transition-colors min-h-[44px]"
+          className="mt-3 rounded-full bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800 transition-colors min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+          aria-controls={`file-input-${tool.id}`}
           onClick={() => inputRef.current?.click()}
         >
           Choose from device
@@ -344,12 +349,13 @@ export function ConverterTool({ tool }: ConverterToolProps) {
               pageCountHint === null)
           }
           onClick={convert}
-          className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-sm font-medium text-white disabled:opacity-40 hover:bg-stone-800 min-h-[44px]"
+          aria-busy={phase === "converting"}
+          className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-sm font-medium text-white disabled:opacity-40 hover:bg-stone-800 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
         >
           {phase === "converting" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              Converting… {progress}%
+              <span>Converting… {progress}%</span>
             </>
           ) : (
             "Convert"
@@ -379,6 +385,7 @@ export function ConverterTool({ tool }: ConverterToolProps) {
         <div
           className="h-2 rounded-full bg-stone-200 overflow-hidden"
           role="progressbar"
+          aria-label="Conversion progress"
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -442,7 +449,7 @@ export function ConverterTool({ tool }: ConverterToolProps) {
         )}
 
       {downloads.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-2" aria-live="polite">
           <p className="text-sm font-medium text-stone-800">Download</p>
           {downloads.map((d) => (
             <a

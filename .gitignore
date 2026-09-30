@@ -14,6 +14,11 @@ build
 .env
 .env.*
 !.env.example
+!.env.production.example
+!.env.rls-test.local.example
+!.env.rls-admin-test.local.example
+.env.rls-test.local
+.env.rls-admin-test.local
 
 # IDE
 .idea
@@ -40,3 +45,6 @@ tests/fixtures/generated/
 
 # Vercel
 .vercel
+
+# Supabase CLI local state
+supabase/.temp/

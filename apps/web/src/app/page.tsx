@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowRight, Lock, Sparkles, Zap } from "lucide-react";
 import { HomeDropzone } from "@/components/home/home-dropzone";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,6 +8,25 @@ import {
   getPopularTools,
   getToolsByCategory,
 } from "@/config/tool-discovery";
+
+export const metadata: Metadata = {
+  title: "Free PDF & Image Converter — Local Browser Tools",
+  description:
+    "Convert PDFs and images in your browser. No forced signup, no upload for supported local tools, no branding watermarks on downloads.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Free PDF & Image Converter — Local Browser Tools",
+    description:
+      "Convert PDFs and images in your browser. No forced signup, no upload for supported local tools.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "Free PDF & Image Converter — Local Browser Tools",
+    description:
+      "Convert PDFs and images in your browser. No forced signup for local tools.",
+  },
+};
 
 const CATEGORY_LABELS: Record<"pdf" | "image" | "text", string> = {
   pdf: "PDF",
@@ -28,7 +48,7 @@ function ToolGrid({ tools }: { tools: ReturnType<typeof getPopularTools> }) {
               <span className="font-medium text-stone-900 group-hover:text-teal-900">
                 {tool.title}
               </span>
-              <span className="block text-xs text-stone-500 mt-0.5 line-clamp-2">
+              <span className="block text-xs text-stone-600 mt-0.5 line-clamp-2">
                 {tool.description}
               </span>
             </span>
@@ -115,7 +135,7 @@ export default function HomePage() {
             </div>
           ))}
 
-          <p className="mt-10 text-xs text-stone-500 max-w-xl">
+          <p className="mt-10 text-xs text-stone-600 max-w-xl">
             Large files are limited by your device memory, not by hidden quotas.
             Office formats (Word, Excel) are not offered on this site yet — see our
             docs for the experimental WASM research.
