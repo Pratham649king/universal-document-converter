@@ -1,4 +1,4 @@
-import { isAccountBackendConfigured } from "./config";
+import { getPublicSupabaseKey, isAccountBackendConfigured } from "./config";
 import { NoopAccountRepository } from "./noop-repository";
 import type { AccountRepository } from "./types";
 
@@ -6,10 +6,9 @@ let supabaseClientPromise: ReturnType<typeof loadSupabaseClient> | null = null;
 
 async function loadSupabaseClient() {
   const { createClient } = await import("@supabase/supabase-js");
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.trim();
+  const publicKey = getPublicSupabaseKey()!;
+  return createClient(url, publicKey);
 }
 
 function getSupabaseClientLazy() {

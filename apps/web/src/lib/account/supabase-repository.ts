@@ -9,6 +9,7 @@ import {
   type UserProfile,
 } from "@udc/account-core";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getPublicSupabaseKey } from "./config";
 import type { AccountRepository } from "./types";
 
 function mapProfile(row: Record<string, unknown>): UserProfile {
@@ -262,15 +263,15 @@ export class SupabaseAccountRepository implements AccountRepository {
       return { error: "Not signed in." };
     }
     const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!baseUrl || !anonKey) {
+    const publicKey = getPublicSupabaseKey();
+    if (!baseUrl || !publicKey) {
       return { error: "Account services are not configured." };
     }
     const res = await fetch(`${baseUrl}/functions/v1/delete-account`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${session.access_token}`,
-        apikey: anonKey,
+        apikey: publicKey,
       },
     });
     if (!res.ok) {

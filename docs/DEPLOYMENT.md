@@ -28,7 +28,8 @@ Template: `apps/web/.env.production.example` (committed). Copy values into the h
 | `NEXT_PUBLIC_SITE_URL` | Vercel / host | **Production** | HTTPS origin, no trailing slash — sitemap, canonical, OG |
 | `UDC_ENABLE_HSTS` | Vercel / host | After HTTPS live | `true` + HTTPS site URL → HSTS header |
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel / host | Optional | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel / host | Optional | Publishable anon key only |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel / host | Optional | Publishable key (`sb_publishable_…`) for browser auth |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel / host | Optional | **Legacy fallback** if publishable key is not set |
 | `NEXT_PUBLIC_TELEMETRY_ENABLED` | Vercel / host | No | Privacy-safe events → `/api/telemetry` (host logs) |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | Vercel / host | No | Alias — also enables conversion telemetry |
 | `APP_ORIGIN` | **Supabase secrets** | With accounts + delete-account | `supabase secrets set APP_ORIGIN=https://…` for Edge Function CORS |

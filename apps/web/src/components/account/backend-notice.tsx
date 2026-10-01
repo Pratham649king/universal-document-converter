@@ -13,8 +13,10 @@ export function BackendNotice() {
       Account services are not configured in this environment. All conversion tools
       still work in guest mode. Set{" "}
       <code className="text-xs">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-      <code className="text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to enable
-      sign-in (see <code className="text-xs">apps/web/.env.example</code>).
+      <code className="text-xs">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>{" "}
+      (legacy fallback: <code className="text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>)
+      to enable sign-in (see{" "}
+      <code className="text-xs">apps/web/.env.production.example</code>).
       {status === "unavailable" ? "" : ""}
     </p>
   );
